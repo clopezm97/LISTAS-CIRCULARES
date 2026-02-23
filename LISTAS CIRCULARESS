@@ -1,0 +1,90 @@
+class Nodo:
+ def __init__(self, dato):
+ self.dato = dato
+ self.siguiente = None
+
+
+class ListaCircular:
+ def __init__(self):
+ self.primero = None
+ self.ultimo = None
+
+ # 1. Inserción (al final)
+ def insertar(self, dato):
+ nuevo = Nodo(dato)
+ if not self.primero:
+ self.primero = nuevo
+ self.ultimo = nuevo
+ self.ultimo.siguiente = self.primero
+ else:
+ self.ultimo.siguiente = nuevo
+ self.ultimo = nuevo
+ self.ultimo.siguiente = self.primero
+ print(f"Elemento {dato} insertado.")
+
+ # 2. Recorrer
+ def recorrer(self):
+ if not self.primero:
+ print("La lista está vacía.")
+ return
+ actual = self.primero
+ print("Elementos de la lista:", end=" ")
+ while True:
+ print(actual.dato, end=" -> ")
+ actual = actual.siguiente
+ if actual == self.primero:
+ break
+ print("(vuelta al inicio)")
+
+ # 3. Buscar
+ def buscar(self, valor):
+ if not self.primero:
+ return False
+ actual = self.primero
+ while True:
+ if actual.dato == valor:
+ return True
+ actual = actual.siguiente
+ if actual == self.primero:
+ break
+ return False
+
+ # 4. Eliminar
+ def eliminar(self, valor):
+ if not self.primero:
+ return
+
+ actual = self.primero
+ anterior = self.ultimo
+
+ while True:
+ if actual.dato == valor:
+ if actual == self.primero: # Si es el primer nodo
+ self.primero = self.primero.siguiente
+ self.ultimo.siguiente = self.primero
+ elif actual == self.ultimo: # Si es el último nodo
+ self.ultimo = anterior
+ self.ultimo.siguiente = self.primero
+ else:
+ anterior.siguiente = actual.siguiente
+ print(f"Elemento {valor} eliminado.")
+ return
+
+ anterior = actual
+ actual = actual.siguiente
+ if actual == self.primero:
+ break
+ print(f"No se encontró el elemento {valor}.")
+
+
+# --- Prueba del programa ---
+lista = ListaCircular() # Creación
+lista.insertar(10)
+lista.insertar(20)
+lista.insertar(30)
+lista.recorrer()
+
+print("¿Existe el 20?:", lista.buscar(20))
+
+lista.eliminar(20)
+lista.recorrer()
